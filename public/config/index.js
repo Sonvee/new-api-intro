@@ -1,13 +1,15 @@
+const BASE_URL = 'api.aisove.top'
+
 /**
  * Hero 页面运行时配置。
  *
  * 可在部署后直接修改这里的展示数据、接口地址与动画时间参数。
  */
 window.APP_CONFIG = {
-  endpoint: 'https://api.aisove.top',
+  endpoint: `https://${BASE_URL}`,
   siteStats: {
     startDate: '2026-07-01',
-    tokenUsageApi: 'https://api.aisove.top/api/public/usage/tokens'
+    tokenUsageApi: `https://${BASE_URL}/api/public/usage/tokens`
   },
   ui: {
     brand: {
@@ -51,7 +53,7 @@ window.APP_CONFIG = {
       on: 'ON',
       off: 'OFF'
     },
-    note: 'SV API · 统一大模型网关 · api.aisove.top',
+    note: `SV API · 统一大模型网关 · ${BASE_URL}`,
     loader: 'LOADING NEURAL ASSETS',
     scrollCue: 'SCROLL',
     routesSection: {
@@ -83,7 +85,7 @@ window.APP_CONFIG = {
       rlist: ['MORE', 'INTELLIGENT', 'MORE', 'CREATIVE'],
       tagCn: '欢迎来到专业工作模式',
       tagEn: 'PROFESSIONAL WORK MODE',
-      term: ['connecting api.sove.online...', 'protocol openai-compatible / chat.completions', 'ready'],
+      term: [`connecting ${BASE_URL}...`, 'protocol openai-compatible / chat.completions', 'ready'],
       foot: ['YOUR AI COMPANION', 'FOR A SMARTER FUTURE'],
       colors: {
         accent: '#38d9c6',
@@ -108,7 +110,7 @@ window.APP_CONFIG = {
       rlist: ['MORE', 'HELPFUL', 'MORE', 'VERSATILE'],
       tagCn: '欢迎来到全能对话模式',
       tagEn: 'UNIVERSAL CHAT MODE',
-      term: ['connecting api.sove.online...', 'protocol responses / chat.completions', 'ready'],
+      term: [`connecting ${BASE_URL}...`, 'protocol responses / chat.completions', 'ready'],
       foot: ['ASK ANYTHING', 'CREATE ANYTHING'],
       colors: {
         accent: '#22d3a6',
@@ -133,7 +135,7 @@ window.APP_CONFIG = {
       rlist: ['MORE', 'THOUGHTFUL', 'MORE', 'CAREFUL'],
       tagCn: '欢迎来到深度协作模式',
       tagEn: 'THOUGHTFUL COLLABORATION MODE',
-      term: ['connecting api.sove.online...', 'protocol anthropic-compatible / messages', 'ready'],
+      term: [`connecting ${BASE_URL}...`, 'protocol anthropic-compatible / messages', 'ready'],
       foot: ['YOUR THINKING PARTNER', 'FOR A KINDER FUTURE'],
       colors: {
         accent: '#f0915f',
