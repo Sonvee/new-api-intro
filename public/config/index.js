@@ -5,6 +5,10 @@
  */
 window.APP_CONFIG = {
   endpoint: 'https://api.aisove.top',
+  siteStats: {
+    startDate: '2026-07-01',
+    tokenUsageApi: 'https://api.aisove.top/api/public/usage/tokens'
+  },
   ui: {
     brand: {
       name: 'SV API',
@@ -12,34 +16,28 @@ window.APP_CONFIG = {
       ruleSymbol: '+'
     },
     aria: {
-      siteNavigation: '站点导航',
       characterNavigation: '角色切换',
       previousCharacter: '上一位',
       nextCharacter: '下一位'
     },
-    navigation: {
-      items: [
-        { label: '模型与价格', href: '#routes' },
-        { label: '可用渠道', href: '#routes' },
-        { label: '接入教程', href: '#quick-start' },
-        { label: 'AI 创作台', href: '#quick-start' }
-      ],
-      status: { label: '服务状态', href: '#status' },
-      login: { label: '登录', href: '/docs' }
-    },
     heroActions: {
-      register: { label: '立即注册', href: '/docs' },
+      register: { label: '立即注册', href: '/sign-in', target: '_top' },
       models: {
         prefix: '查看',
-        highlight: '支持的',
-        suffix: '模型与价格',
-        href: '#routes'
+        highlight: '模型',
+        suffix: '广场',
+        href: '/pricing',
+        target: '_top'
       }
     },
     endpointLabel: 'BASE URL',
+    siteStats: {
+      runtimeLabel: '本站已稳定运行',
+      tokenLabel: '已服务 Token',
+      daySuffix: '天'
+    },
     decorative: {
       slashes: '//////',
-      statusIcon: '◈',
       terminalPrefix: '> ',
       actionArrow: '→',
       percentSuffix: '%'
@@ -53,33 +51,23 @@ window.APP_CONFIG = {
       on: 'ON',
       off: 'OFF'
     },
-    note: 'SV API Sove · 统一大模型网关 · api.sove.online',
+    note: 'SV API · 统一大模型网关 · api.aisove.top',
     loader: 'LOADING NEURAL ASSETS',
     scrollCue: 'SCROLL',
     routesSection: {
       eyebrow: 'CURRENT MODEL ROUTES',
-      title: '先把连接跑稳，再按用途选模型',
+      title: '统一 API 网关，海量 AI 模型',
       subtitle: 'SOVE PSIONIC LINK',
-      description:
-        'SV API不靠堆一串模型名吸引你。先用统一接口完成真实调用，再根据日常办公、编程、生图或复杂任务选择已开通模型。完整范围以控制台为准。',
-      actionLabel: '查看可用模型 →',
-      actionHref: '#quick-start'
-    },
-    quickStart: {
-      eyebrow: 'QUICK START',
-      title: '三条命令就能跑通',
-      consoleLink: { label: '进入控制台 →', href: '/docs' },
-      docsLink: { label: '完整接入文档 →', href: '#quick-start' }
+      description: '通过统一、标准的接口协议接入海量模型，承载 AI 应用，高效管理数字资产，连接未来。',
+      action: { label: '查看可用模型 →', href: '/pricing', target: '_top' }
     },
     footer: {
-      brand: 'SV API Sove',
-      description: '一个 Key 接入全部已开通模型',
+      brand: 'SV API',
+      description: '统一大模型网关',
       links: [
-        { label: '模型广场', href: '#routes' },
-        { label: '价格', href: '#routes' },
-        { label: '接入文档', href: '#quick-start' },
-        { label: '服务条款', href: '/docs' },
-        { label: '隐私政策', href: '/docs' }
+        { label: '模型广场', href: '/pricing', target: '_top' },
+        { label: '接入文档', href: '/docs', target: '_top' },
+        { label: '画布工作台', href: '/canvas', target: '_top' }
       ],
       status: 'API 服务正常',
       copyright: '© 2026 SV API'
@@ -169,8 +157,8 @@ window.APP_CONFIG = {
       tag: '深度思考',
       rows: [
         { label: '适合', value: '长文推理、代码理解、复杂任务拆解' },
-        { label: '接入', value: '<code>DeepSeek</code> 及同族模型' },
-        { label: '路线', value: '自有池直连 · 首字延迟优先' }
+        { label: '接入', value: '<code>DeepSeek</code> 及同族模型，OpenAI 兼容' },
+        { label: '路线', value: '官 key 直连 · 极速响应' }
       ]
     },
     {
@@ -179,8 +167,8 @@ window.APP_CONFIG = {
       tag: '全能对话',
       rows: [
         { label: '适合', value: '日常办公、通用问答、多轮协作' },
-        { label: '接入', value: '<code>GPT</code> 高速稳定组' },
-        { label: '路线', value: '多上游负载均衡 · 失败自动切换' }
+        { label: '接入', value: '<code>GPT</code> 旗舰稳定组，OpenAI 协议' },
+        { label: '路线', value: '主推旗舰分组 · 稳定高缓 · 性价比极高' }
       ]
     },
     {
@@ -190,23 +178,10 @@ window.APP_CONFIG = {
       rows: [
         { label: '适合', value: '长文档处理、写作、结构化输出' },
         { label: '接入', value: 'Anthropic 兼容 <code>/v1/messages</code>' },
-        { label: '路线', value: 'x-api-key 直传 · 原生协议' }
+        { label: '路线', value: '满血线路 · 极致智商 · 原生协议' }
       ]
     }
   ],
-  propsItems: [
-    { index: '01', title: '快速优先', description: '减少等待，专注完成任务。首字延迟按分组单独观测，慢的路线会被自动挪走。' },
-    { index: '02', title: '稳定优先', description: '持续维护可用线路与接入体验。上游异常时切换而不是报错，调用记录可回溯。' },
-    { index: '03', title: 'OpenAI 兼容', description: '主流客户端可直接接入。改一个 Base URL 和 Key 就能用，不用改代码。' }
-  ],
-  quickSnippet: `Base URL: https://api.sove.online/v1
-API Key:  在控制台创建的密钥
-Model:    你所在分组可用的模型名
-
-curl https://api.sove.online/v1/chat/completions \\
-  -H "Authorization: Bearer YOUR_API_KEY" \\
-  -H "Content-Type: application/json" \\
-  -d '{"model":"YOUR_MODEL","messages":[{"role":"user","content":"你好"}],"stream":true}'`,
   statusTimes: [0.5, 0.85, 1.2, 1.55, 1.9],
   rightStatusTimes: [0.75, 1.05, 1.35, 1.65],
   titleThresholds: {

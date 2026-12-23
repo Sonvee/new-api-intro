@@ -72,6 +72,17 @@
             <div>{{ typed(heroConfig.ui.decorative.terminalPrefix + activeCharacter.term[2], 4.9, 32) }}<span v-if="elapsed > 4.9" class="sove-cursor"></span></div>
           </div>
 
+          <div class="sove-site-stats">
+            <div class="sove-site-stat sove-site-stat-runtime">
+              <span class="sove-site-stat-label">{{ heroConfig.ui.siteStats.runtimeLabel }}</span>
+              <strong class="sove-site-stat-value">{{ runtimeDays }}<small>{{ heroConfig.ui.siteStats.daySuffix }}</small></strong>
+            </div>
+            <div class="sove-site-stat sove-site-stat-tokens">
+              <span class="sove-site-stat-label">{{ heroConfig.ui.siteStats.tokenLabel }}</span>
+              <strong class="sove-site-stat-value">{{ totalTokens }}</strong>
+            </div>
+          </div>
+
           <div class="sove-right-column">
             <ul class="sove-status sove-status-right">
               <li v-for="(item, index) in activeCharacter.rlist" :key="`right-${item}-${index}`">{{ typed(item, rightStatusTimes[index], 28) }}</li>
@@ -104,16 +115,10 @@
           </div>
         </main>
 
-        <nav class="sove-nav" :aria-label="heroConfig.ui.aria.siteNavigation">
-          <a v-for="item in heroConfig.ui.navigation.items" :key="item.label" :href="item.href">{{ item.label }}</a>
-          <a :href="heroConfig.ui.navigation.status.href" class="sove-nav-status"><span aria-hidden="true">{{ heroConfig.ui.decorative.statusIcon }}</span> {{ heroConfig.ui.navigation.status.label }}</a>
-          <a :href="heroConfig.ui.navigation.login.href" class="sove-nav-button">{{ heroConfig.ui.navigation.login.label }}</a>
-        </nav>
-
         <section class="sove-dock">
           <div class="sove-cta">
-            <a :href="heroConfig.ui.heroActions.register.href" class="sove-button sove-button-primary">{{ heroConfig.ui.heroActions.register.label }} <span aria-hidden="true">{{ heroConfig.ui.decorative.actionArrow }}</span></a>
-            <a :href="heroConfig.ui.heroActions.models.href" class="sove-button sove-button-ghost">{{ heroConfig.ui.heroActions.models.prefix }} <span>{{ heroConfig.ui.heroActions.models.highlight }}</span> {{ heroConfig.ui.heroActions.models.suffix }}</a>
+            <a :href="heroConfig.ui.heroActions.register.href" :target="heroConfig.ui.heroActions.register.target" class="sove-button sove-button-primary">{{ heroConfig.ui.heroActions.register.label }} <span aria-hidden="true">{{ heroConfig.ui.decorative.actionArrow }}</span></a>
+            <a :href="heroConfig.ui.heroActions.models.href" :target="heroConfig.ui.heroActions.models.target" class="sove-button sove-button-ghost">{{ heroConfig.ui.heroActions.models.prefix }} <span>{{ heroConfig.ui.heroActions.models.highlight }}</span> {{ heroConfig.ui.heroActions.models.suffix }}</a>
           </div>
           <div class="sove-endpoint">
             <span class="sove-endpoint-label">{{ heroConfig.ui.endpointLabel }}</span>
@@ -167,25 +172,14 @@
           <article v-for="route in routes" :key="route.id" class="sove-route-card" :data-route="route.id">
             <header class="sove-route-header"><span class="sove-route-dot"></span><h3 class="sove-route-name">{{ route.name }}</h3><span class="sove-route-tag">{{ route.tag }}</span></header>
             <dl class="sove-route-details"><template v-for="row in route.rows" :key="row.label"><dt class="sove-route-label">{{ row.label }}</dt><dd class="sove-route-value" v-html="row.value"></dd></template></dl>
-            <a :href="heroConfig.ui.routesSection.actionHref" class="sove-route-action">{{ heroConfig.ui.routesSection.actionLabel }}</a>
+            <a :href="heroConfig.ui.routesSection.action.href" :target="heroConfig.ui.routesSection.action.target" class="sove-route-action">{{ heroConfig.ui.routesSection.action.label }}</a>
           </article>
         </div>
       </section>
 
-      <section id="status" class="sove-content-section sove-status-section">
-        <article v-for="item in propsItems" :key="item.index"><span class="sove-status-index">{{ item.index }}</span><h3 class="sove-status-title">{{ item.title }}</h3><p class="sove-status-description">{{ item.description }}</p></article>
-      </section>
-
-      <section id="quick-start" class="sove-content-section sove-quick-section">
-        <header class="sove-section-heading"><span class="sove-section-rule"></span><span class="sove-section-eyebrow">{{ heroConfig.ui.quickStart.eyebrow }}</span></header>
-        <h2 class="sove-section-title">{{ heroConfig.ui.quickStart.title }}</h2>
-        <div class="sove-code-block"><button type="button" class="sove-snippet-copy" @click="copySnippet">{{ snippetCopied ? heroConfig.ui.copy.done : heroConfig.ui.copy.idle }}</button><pre>{{ quickSnippet }}</pre></div>
-        <div class="sove-quick-links"><a :href="heroConfig.ui.quickStart.consoleLink.href" class="sove-link">{{ heroConfig.ui.quickStart.consoleLink.label }}</a><a :href="heroConfig.ui.quickStart.docsLink.href" class="sove-link">{{ heroConfig.ui.quickStart.docsLink.label }}</a></div>
-      </section>
-
       <footer class="sove-footer">
         <div class="sove-footer-brand"><span class="sove-footer-name">{{ heroConfig.ui.footer.brand }}</span><span class="sove-footer-description">{{ heroConfig.ui.footer.description }}</span></div>
-        <nav class="sove-footer-nav"><a v-for="item in heroConfig.ui.footer.links" :key="item.label" :href="item.href" class="sove-footer-link">{{ item.label }}</a></nav>
+        <nav class="sove-footer-nav"><a v-for="item in heroConfig.ui.footer.links" :key="item.label" :href="item.href" :target="item.target" class="sove-footer-link">{{ item.label }}</a></nav>
         <div class="sove-footer-meta"><span class="sove-live"><i></i> {{ heroConfig.ui.footer.status }}</span><span class="sove-footer-copyright">{{ heroConfig.ui.footer.copyright }}</span></div>
       </footer>
     </div>
@@ -225,8 +219,6 @@ const characters = heroConfig.characters.map((character) => ({
   ),
 }))
 const routes = heroConfig.routes
-const propsItems = heroConfig.propsItems
-const quickSnippet = heroConfig.quickSnippet
 
 const scrollRef = ref(null)
 const appRef = ref(null)
@@ -242,7 +234,8 @@ const pageProgress = ref(0)
 const isLoaded = ref(false)
 const loadPercent = ref(0)
 const copied = ref(false)
-const snippetCopied = ref(false)
+const totalTokens = ref('0')
+const runtimeDays = ref('0')
 const soundOn = ref(false)
 const glintVisible = ref(false)
 const activeCharacter = computed(() => characters[currentIndex.value])
@@ -256,6 +249,64 @@ const titleClasses = computed(() => ({
   'is-shining': elapsed.value >= heroConfig.titleThresholds.shining,
 }))
 let sceneController = null
+
+/**
+ * 获取当前本地日期，作为用量统计接口的结束日期。
+ *
+ * @returns {string} YYYY-MM-DD 格式的当前日期。
+ */
+function getTodayDate() {
+  const now = new Date()
+  const year = now.getFullYear()
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+
+  return [year, month, day].join('-')
+}
+
+/**
+ * 计算网站从建站日期到当前日期经过的完整天数。
+ *
+ * @returns {string} 用于页面展示的运行天数。
+ */
+function getRuntimeDays() {
+  const startDate = new Date(heroConfig.siteStats.startDate + 'T00:00:00')
+  const millisecondsPerDay = 1000 * 60 * 60 * 24
+  const days = Math.floor((Date.now() - startDate.getTime()) / millisecondsPerDay)
+
+  return String(Math.max(days, 0))
+}
+
+/**
+ * 从公开用量接口获取建站日至今的 Token 总量。
+ *
+ * @returns {Promise<string>} 用于页面展示的格式化 Token 总量。
+ * @throws {Error} 当请求失败、接口返回失败或数据格式无效时抛出异常。
+ */
+async function getTotalTokens() {
+  const url = new URL(heroConfig.siteStats.tokenUsageApi)
+  url.search = new URLSearchParams({
+    start_date: heroConfig.siteStats.startDate,
+    end_date: getTodayDate(),
+  })
+
+  const response = await fetch(url)
+  if (!response.ok) {
+    throw new Error('Usage API request failed with status ' + response.status)
+  }
+
+  const result = await response.json()
+  if (!result.success) {
+    throw new Error(result.message || 'Usage API returned an error')
+  }
+
+  const value = Number(result.data?.total_tokens)
+  if (!Number.isFinite(value)) {
+    throw new Error('Usage API returned an invalid total_tokens value')
+  }
+
+  return value.toLocaleString('en-US')
+}
 
 function typed(text, startAt, charactersPerSecond) {
   const count = Math.max(0, Math.min(text.length, Math.floor((elapsed.value - startAt) * charactersPerSecond)))
@@ -290,13 +341,13 @@ async function copyEndpoint() {
   window.setTimeout(() => { copied.value = false }, 1400)
 }
 
-async function copySnippet() {
-  await navigator.clipboard?.writeText(quickSnippet)
-  snippetCopied.value = true
-  window.setTimeout(() => { snippetCopied.value = false }, 1400)
-}
 
 onMounted(() => {
+  runtimeDays.value = getRuntimeDays()
+  void getTotalTokens()
+    .then((value) => { totalTokens.value = value })
+    .catch((error) => { console.warn('[Hero] Failed to load token usage.', error) })
+
   if (!appRef.value || !bokehCanvasRef.value || !portraitCanvasRef.value || !irisRef.value || !glintRef.value) return
   sceneController = createHeroScene({
     app: appRef.value,
