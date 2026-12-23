@@ -15,8 +15,10 @@
     "vue-router": "^5.6.1"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-vue": "^6.1.1",
     "oxfmt": "^0.82.0",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.4.2",
     "vite-plugin-vue-devtools": "^8.2.1"
   },
