@@ -141,7 +141,20 @@ function computeRect(character, width, height, zoom) {
   }
 }
 
-/** Creates the original Sove Canvas/WebGL scene controller for the hero page. */
+/**
+ * 创建 Hero 页的 Canvas 场景与角色轮播控制器。
+ * @param {object} options 场景所需的元素、角色数据与回调
+ * @param {HTMLElement} options.app 场景容器
+ * @param {HTMLCanvasElement} options.bokehCanvas 背景粒子画布
+ * @param {HTMLCanvasElement} options.portraitCanvas 人物画布
+ * @param {HTMLElement} options.irisElement 瞳孔画布的容器
+ * @param {HTMLElement} options.glintElement 眼部闪光元素
+ * @param {{id: string, colors: {bokeh: string[], code: string}, assets: {render: string, wire: string, closed: string}}[]} options.characters 角色及其纹理和配色
+ * @param {function(number): void} options.onIndexChange 切换后接收当前角色索引
+ * @param {function(number, number): void} options.onTimeChange 接收当前角色的时间（秒）和轮播进度（0 到 1）
+ * @param {function(number): void} options.onLoadProgress 接收纹理加载百分比（0 到 100）
+ * @param {function(): void} options.onLoaded 所有角色纹理加载后调用
+ */
 export function createSoveScene(options) {
   const {
     app,
@@ -168,6 +181,7 @@ export function createSoveScene(options) {
 
   let animationFrame = 0
   let phase = 'intro'
+  let hoverPaused = false
   let index = 0
   let targetIndex = 0
   let sceneTime = 0
@@ -225,7 +239,9 @@ export function createSoveScene(options) {
       transitionTime += deltaTime
       if (transitionTime >= TIMELINE.transitionOut) enterTarget()
     } else {
-      timelineTime += deltaTime
+      if (!(hoverPaused && timelineTime >= TIMELINE.introEnd && timelineTime < TIMELINE.duration - 0.05)) {
+        timelineTime += deltaTime
+      }
       if (timelineTime >= TIMELINE.introEnd) phase = 'hold'
       if (timelineTime >= TIMELINE.duration) goTo(index + 1)
       if (timelineTime > blinkAt + 0.4) blinkAt = timelineTime + 3.8 + Math.random() * 3.2
@@ -278,7 +294,8 @@ export function createSoveScene(options) {
       glintElement.classList.add('is-flashing')
     }
 
-    onTimeChange(timelineTime)
+    const pageProgress = phase === 'out' ? 1 : clamp01(timelineTime / TIMELINE.duration)
+    onTimeChange(timelineTime, pageProgress)
     animationFrame = window.requestAnimationFrame(draw)
   }
 
@@ -315,6 +332,13 @@ export function createSoveScene(options) {
     start,
     resize,
     selectCharacter,
+    /**
+     * 鼠标停在轮播控件上时，暂停已完成入场的角色倒计时。
+     * @param {boolean} paused 是否暂停
+     */
+    setHoverPaused(paused) {
+      hoverPaused = paused
+    },
     dispose() {
       window.cancelAnimationFrame(animationFrame)
     },
