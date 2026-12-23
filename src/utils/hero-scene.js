@@ -99,6 +99,7 @@ function screenPosition(u, v, aspect, lift) {
 function loadImage(source) {
   return new Promise((resolve, reject) => {
     const image = new Image()
+    image.crossOrigin = 'anonymous'
     image.decoding = 'async'
     image.onload = () => resolve(image)
     image.onerror = () => reject(new Error(`无法加载 ${source}`))
