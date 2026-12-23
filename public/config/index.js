@@ -23,12 +23,12 @@ window.APP_CONFIG = {
       nextCharacter: '下一位'
     },
     heroActions: {
-      register: { label: '立即注册', href: '/sign-in', target: '_top' },
+      register: { label: '立即注册', href: `https://${BASE_URL}/sign-in`, target: '_top' },
       models: {
         prefix: '查看',
         highlight: '模型',
         suffix: '广场',
-        href: '/pricing',
+        href: `https://${BASE_URL}/pricing`,
         target: '_top'
       }
     },
@@ -61,15 +61,15 @@ window.APP_CONFIG = {
       title: '统一 API 网关，海量 AI 模型',
       subtitle: 'SOVE PSIONIC LINK',
       description: '通过统一、标准的接口协议接入海量模型，承载 AI 应用，高效管理数字资产，连接未来。',
-      action: { label: '查看可用模型 →', href: '/pricing', target: '_top' }
+      action: { label: '查看可用模型 →', href: `https://${BASE_URL}/pricing`, target: '_top' }
     },
     footer: {
       brand: 'SV API',
       description: '统一大模型网关',
       links: [
-        { label: '模型广场', href: '/pricing', target: '_top' },
-        { label: '接入文档', href: '/docs', target: '_top' },
-        { label: '画布工作台', href: '/canvas', target: '_top' }
+        { label: '模型广场', href: `https://${BASE_URL}/pricing`, target: '_top' },
+        { label: '接入文档', href: `https://blog.sove.top`, target: '_blank' },
+        { label: '画布工作台', href: `https://canvas.aisove.top`, target: '_blank' }
       ],
       status: 'API 服务正常',
       copyright: '© 2026 SV API'
