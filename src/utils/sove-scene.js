@@ -141,8 +141,8 @@ function computeRect(character, width, height, zoom) {
   }
 }
 
-/** Creates the original Khala Canvas/WebGL scene controller for the hero page. */
-export function createKhalaScene(options) {
+/** Creates the original Sove Canvas/WebGL scene controller for the hero page. */
+export function createSoveScene(options) {
   const {
     app,
     bokehCanvas,
@@ -163,7 +163,7 @@ export function createKhalaScene(options) {
   try {
     renderer = new PortraitRenderer(portraitCanvas)
   } catch (error) {
-    console.warn('[khala] WebGL portrait renderer unavailable', error)
+    console.warn('[sove] WebGL portrait renderer unavailable', error)
   }
 
   let animationFrame = 0
