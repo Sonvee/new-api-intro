@@ -155,7 +155,7 @@ function computeRect(character, width, height, zoom) {
  * @param {function(number): void} options.onLoadProgress 接收纹理加载百分比（0 到 100）
  * @param {function(): void} options.onLoaded 所有角色纹理加载后调用
  */
-export function createSoveScene(options) {
+export function createHeroScene(options) {
   const {
     app,
     bokehCanvas,
@@ -176,7 +176,7 @@ export function createSoveScene(options) {
   try {
     renderer = new PortraitRenderer(portraitCanvas)
   } catch (error) {
-    console.warn('[sove] WebGL portrait renderer unavailable', error)
+    console.warn('[hero] WebGL portrait renderer unavailable', error)
   }
 
   let animationFrame = 0
