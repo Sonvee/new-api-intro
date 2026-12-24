@@ -1,4 +1,4 @@
-const BASE_URL = 'api.aisove.top'
+const BASE_URL = 'ai.aisove.top'
 
 /**
  * Hero 页面运行时配置。
