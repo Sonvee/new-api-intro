@@ -23,7 +23,7 @@ window.APP_CONFIG = {
       nextCharacter: '下一位'
     },
     heroActions: {
-      register: { label: '立即注册', href: `https://${BASE_URL}/sign-in`, target: '_top' },
+      register: { label: '控制台', href: `https://${BASE_URL}/dashboard`, target: '_top' },
       models: {
         prefix: '查看',
         highlight: '模型',
@@ -60,7 +60,7 @@ window.APP_CONFIG = {
       eyebrow: 'CURRENT MODEL ROUTES',
       title: '统一 API 网关，海量 AI 模型',
       subtitle: 'SOVE PSIONIC LINK',
-      description: '通过统一、标准的接口协议接入海量模型，承载 AI 应用，高效管理数字资产，连接未来。',
+      description: '通过统一、标准的接口协议接入海量模型。承载 AI 应用，高效管理数字资产，连接未来。',
       action: { label: '查看可用模型 →', href: `https://${BASE_URL}/pricing`, target: '_top' }
     },
     footer: {
@@ -154,33 +154,33 @@ window.APP_CONFIG = {
   ],
   routes: [
     {
-      id: 'deepseek',
-      name: 'DeepSeek',
-      tag: '深度思考',
+      id: 'image',
+      name: 'AI 生图',
+      tag: '图像创作',
       rows: [
-        { label: '适合', value: '长文推理、代码理解、复杂任务拆解' },
-        { label: '接入', value: '<code>DeepSeek</code> 及同族模型，OpenAI 兼容' },
-        { label: '路线', value: '官 key 直连 · 极速响应' }
+        { label: '适合', value: '海报设计、插画创作、电商配图、风格探索' },
+        { label: '接入', value: '<code>文生图</code> / <code>图生图</code> 模型，OpenAI 兼容接口' },
+        { label: '路线', value: '多模型聚合 · 高清出图 · 风格丰富' }
       ]
     },
     {
-      id: 'chatgpt',
-      name: 'GPT',
-      tag: '全能对话',
+      id: 'agent',
+      name: 'Agent 模式',
+      tag: '智能体',
       rows: [
-        { label: '适合', value: '日常办公、通用问答、多轮协作' },
-        { label: '接入', value: '<code>GPT</code> 旗舰稳定组，OpenAI 协议' },
-        { label: '路线', value: '主推旗舰分组 · 稳定高缓 · 性价比极高' }
+        { label: '适合', value: '多步骤任务、工具调用、自动化工作流、复杂任务执行' },
+        { label: '接入', value: '支持 <code>Codex</code> / <code>Claude Code</code> / <code>WorkBuddy</code> 等' },
+        { label: '路线', value: '任务规划 · 工具调用 · 自动执行' }
       ]
     },
     {
-      id: 'claude',
-      name: 'Claude',
-      tag: '深度协作',
+      id: 'video',
+      name: '视频画布',
+      tag: '视频创作',
       rows: [
-        { label: '适合', value: '长文档处理、写作、结构化输出' },
-        { label: '接入', value: 'Anthropic 兼容 <code>/v1/messages</code>' },
-        { label: '路线', value: '满血线路 · 极致智商 · 原生协议' }
+        { label: '适合', value: '分镜脚本、短视频生成、镜头编辑、批量出片' },
+        { label: '接入', value: '视频生成模型 + <code>画布式工作流</code>' },
+        { label: '路线', value: '分镜到成片 · 多镜头编辑 · 高效出片' }
       ]
     }
   ],
