@@ -9,6 +9,7 @@ window.APP_CONFIG = {
   endpoint: `https://${BASE_URL}`,
   siteStats: {
     startDate: '2026-07-01',
+    tokenUsageBase: 0,
     tokenUsageApi: `https://${BASE_URL}/api/public/usage/tokens`
   },
   ui: {

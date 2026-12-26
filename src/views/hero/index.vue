@@ -301,11 +301,15 @@ async function getTotalTokens() {
   }
 
   const value = Number(result.data?.total_tokens)
+  const tokenUsageBase = Number(heroConfig.siteStats.tokenUsageBase ?? 0)
   if (!Number.isFinite(value)) {
     throw new Error('Usage API returned an invalid total_tokens value')
   }
+  if (!Number.isFinite(tokenUsageBase)) {
+    throw new Error('Usage API configuration has an invalid tokenUsageBase value')
+  }
 
-  return value.toLocaleString('en-US')
+  return (value + tokenUsageBase).toLocaleString('en-US')
 }
 
 function typed(text, startAt, charactersPerSecond) {
